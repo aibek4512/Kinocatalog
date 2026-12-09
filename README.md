@@ -1,58 +1,172 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎬 KinoCatalog
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**KinoCatalog** — веб-приложение для просмотра и каталогизации фильмов, разработанное на Laravel. Пользователи могут искать фильмы, просматривать информацию о них, добавлять фильмы в избранное, оставлять отзывы и оформлять Premium-подписку.
 
-## About Laravel
+## 👨‍💻 Авторы проекта
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Керей Айбек**
+- **Рахмет Кырымбек**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 О проекте
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+KinoCatalog — онлайн-каталог фильмов с удобным интерфейсом, системой авторизации пользователей и административной панелью.
 
-## Learning Laravel
+Проект создан с использованием Laravel, MySQL и современных веб-технологий.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Основные возможности
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Пользователи
+- Регистрация и авторизация
+- Личный кабинет
+- Редактирование профиля
+- Управление паролем
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Каталог фильмов
+- Просмотр списка фильмов
+- Поиск фильмов по названию
+- Фильтрация по жанру, году, стране и рейтингу
+- Сортировка фильмов
+- Подробная страница каждого фильма
 
-## Agentic Development
+### Дополнительные функции
+- Добавление фильмов в избранное
+- Написание отзывов
+- Оценивание фильмов
+- Premium-подписка
+- Страница просмотра фильмов
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Административная панель
+- Управление фильмами
+- Добавление новых фильмов
+- Редактирование информации
+- Удаление фильмов
+- Управление пользователями и контентом
+
+## 🛠️ Технологии
+
+| Технология | Назначение |
+|---|---|
+| PHP 8.4 | Backend |
+| Laravel 13 | Web Framework |
+| MySQL 8 | Database |
+| HTML5 | Разметка |
+| CSS3 | Стилизация |
+| JavaScript | Интерактивность |
+| Blade | Шаблонизатор Laravel |
+| Composer | Управление PHP-зависимостями |
+| npm | Управление frontend-зависимостями |
+| Vite | Сборка frontend |
+
+## ⚙️ Установка и запуск
+
+### 1. Клонирование репозитория
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/aibek4512/Kinocatalog.git
+cd Kinocatalog
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Установка зависимостей
 
-## Contributing
+```bash
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Настройка окружения
 
-## Code of Conduct
+Создайте файл `.env`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+Сгенерируйте ключ приложения:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+### 4. Настройка базы данных
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Создайте базу данных MySQL с названием:
+
+```sql
+CREATE DATABASE kinocatalog
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+Настройте параметры подключения в `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kinocatalog
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5. Миграции и заполнение базы данных
+
+```bash
+php artisan migrate
+php artisan db:seed --class=MovieSeeder
+```
+
+### 6. Запуск проекта
+
+Запустите Laravel:
+
+```bash
+php artisan serve
+```
+
+Запустите frontend:
+
+```bash
+npm run dev
+```
+
+Откройте приложение в браузере:
+
+http://127.0.0.1:8000
+
+## 📂 Структура проекта
+
+```text
+Kinocatalog/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   ├── web.php
+│   └── auth.php
+├── public/
+├── tests/
+├── composer.json
+└── README.md
+```
+
+## 🎯 Цель проекта
+
+Создание современного веб-приложения для удобного поиска, просмотра и управления каталогом фильмов с возможностью взаимодействия пользователей и администрирования контента.
+
+## 📄 Лицензия
+
+Учебный проект KinoCatalog.
+
+---
+
+**Разработчики:** Керей Айбек и Рахмет Кырымбек  
+**GitHub Repository:** https://github.com/aibek4512/Kinocatalog
