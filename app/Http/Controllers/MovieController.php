@@ -44,7 +44,7 @@ class MovieController extends Controller
             default => $query->latest(),
         };
 
-        $movies = $query->paginate(15)->withQueryString();
+        $movies = $query->get();
         $genres = Movie::query()->select('genre')->distinct()->orderBy('genre')->pluck('genre');
         $years = Movie::query()->select('release_year')->distinct()->orderByDesc('release_year')->pluck('release_year');
 
